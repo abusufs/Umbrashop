@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed — UmbraShop</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ===== PAGE-SPECIFIC: Order Confirmation ===== */
+    .confirmation-page {
+      min-height: 100vh;
+      padding: 120px 5% 80px;
+      background: linear-gradient(135deg, var(--cream) 0%, #E9F5EC 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .confirmation-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 60px 48px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .confirm-icon { font-size: 5rem; margin-bottom: 24px; display: block; }
+    .confirm-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--dark); margin-bottom: 12px; }
+    .confirm-subtitle { color: var(--mid); line-height: 1.7; font-size: 1rem; margin-bottom: 28px; }
+
+    .impact-highlight { background: var(--green-pale); border-radius: 16px; padding: 20px 24px; margin-bottom: 28px; }
+    .impact-highlight p { color: var(--green); font-weight: 600; font-size: 0.95rem; line-height: 1.6; }
+    .impact-highlight .big-donation { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--green); display: block; margin-bottom: 4px; }
+
+    .order-details { background: var(--cream); border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; text-align: left; }
+    .order-detail-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .order-detail-row:last-child { border-bottom: none; }
+    .order-detail-row span:first-child { color: var(--mid); }
+    .order-detail-row span:last-child { font-weight: 600; }
+
+    .confirm-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ SHARED NAV ═══ -->
+  <div class="toast" id="toast"></div>
+  <nav>
+    <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#impact">Our Impact</a></li>
+      <li><a href="wishlist.html">Wishlist</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2>Your Cart 🛒</h2><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="empty-icon">🛍️</div><p>Your cart is empty.</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Total</span><span class="total-price" id="cartTotal">R0.00</span></div>
+      <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <!-- ═══ END SHARED NAV ═══ -->
+
+
+  <!-- ════════════════════════════════════════
+       CONFIRMATION CARD
+  ════════════════════════════════════════ -->
+  <div class="confirmation-page">
+    <div class="confirmation-card">
+      <span class="confirm-icon">🎉</span>
+      <h1 class="confirm-title">Order Placed!</h1>
+      <p class="confirm-subtitle">Thank you for supporting South African artisans. Your order is confirmed and will be dispatched within 1–2 business days.</p>
+
+      <div class="impact-highlight">
+        <span class="big-donation" id="donationDisplay">R0.00</span>
+        <p>contributed from your order to artisan training programmes in South African communities 🌱</p>
+      </div>
+
+      <div class="order-details">
+        <div class="order-detail-row"><span>Order Total</span><span id="subtotalDisplay">—</span></div>
+        <div class="order-detail-row"><span>Estimated Delivery</span><span>3–5 business days</span></div>
+        <div class="order-detail-row"><span>Packaging</span><span>♻️ Eco-friendly</span></div>
+        <div class="order-detail-row"><span>Status</span><span style="color:var(--green)">✅ Confirmed</span></div>
+      </div>
+
+      <div class="confirm-actions">
+        <a href="shop.html" class="btn-primary">Continue Shopping</a>
+        <a href="index.html#impact" class="btn-secondary">See Our Impact</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ SHARED FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+        <p>Empowering South African artisans through direct e-commerce.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html?cat=textiles">Textiles &amp; Fabric</a></li>
+        <li><a href="shop.html?cat=pottery">Pottery &amp; Ceramics</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#impact">Our Impact</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="#">Contact Us</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
+      <span>INF3014F Individual Project</span>
+    </div>
+  </footer>
+  <!-- ═══ END SHARED FOOTER ═══ -->
+
+
+  <script src="data.js"></script>
+  <script>
+    /* ── confirmation.html page script ── */
+    // Read the donation and subtotal values passed in the URL from checkout.html
+    var params   = new URLSearchParams(window.location.search);
+    var donation = params.get('donation') || '0.00';
+    var subtotal = params.get('subtotal') || '0.00';
+    document.getElementById('donationDisplay').textContent = 'R' + donation;
+    document.getElementById('subtotalDisplay').textContent = 'R' + subtotal;
+  </script>
+</body>
+</html>
