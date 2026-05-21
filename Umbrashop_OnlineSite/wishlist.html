@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist — UmbraShop</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ===== PAGE-SPECIFIC: Wishlist ===== */
+    .page-hero {
+      padding: 120px 5% 50px;
+      background: linear-gradient(135deg, var(--cream) 0%, #E9F5EC 100%);
+      text-align: center;
+    }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--dark); margin-bottom: 0.5rem; }
+    .page-hero p { color: var(--mid); font-size: 1.05rem; }
+
+    .wishlist-section { padding: 50px 5%; background: var(--cream); min-height: 50vh; }
+
+    .empty-wishlist { text-align: center; padding: 60px 20px; color: var(--mid); }
+    .empty-wishlist .big-icon { font-size: 4rem; margin-bottom: 16px; }
+    .empty-wishlist h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 8px; }
+    .empty-wishlist p { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ SHARED NAV ═══ -->
+  <div class="toast" id="toast"></div>
+  <nav>
+    <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#impact">Our Impact</a></li>
+      <li><a href="wishlist.html" class="active">Wishlist <span id="wishlistDot" style="display:none;width:8px;height:8px;background:var(--earth);border-radius:50%"></span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search artisan products..." id="searchInput"
+          onkeydown="if(event.key==='Enter') window.location='shop.html?q='+this.value"/>
+      </div>
+      <button class="btn-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2>Your Cart 🛒</h2><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="empty-icon">🛍️</div><p>Your cart is empty.</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="impact-donation">🌱 5% of your purchase supports artisan training</div>
+      <div class="cart-total"><span>Total</span><span class="total-price" id="cartTotal">R0.00</span></div>
+      <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <!-- ═══ END SHARED NAV ═══ -->
+
+
+  <!-- ════════════════════════════════════════
+       PAGE HERO
+  ════════════════════════════════════════ -->
+  <div class="page-hero">
+    <div class="section-tag">My Wishlist</div>
+    <h1>Saved Items ❤️</h1>
+    <p>Products you've saved for later</p>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       WISHLIST CONTENT
+  ════════════════════════════════════════ -->
+  <div class="wishlist-section">
+    <div id="wishlistContent"></div>
+  </div>
+
+
+  <!-- ═══ SHARED FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+        <p>Empowering South African artisans through direct e-commerce.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html?cat=textiles">Textiles &amp; Fabric</a></li>
+        <li><a href="shop.html?cat=pottery">Pottery &amp; Ceramics</a></li>
+        <li><a href="shop.html?cat=jewellery">Jewellery</a></li>
+        <li><a href="shop.html?cat=food">Food &amp; Spices</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#impact">Our Impact</a></li>
+        <li><a href="#">Become an Artisan</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
+      <span>INF3014F Individual Project</span>
+    </div>
+  </footer>
+  <!-- ═══ END SHARED FOOTER ═══ -->
+
+
+  <script src="data.js"></script>
+  <script>
+    /* ── wishlist.html page script ── */
+
+    function renderWishlist() {
+      var wl = getWishlist();
+      var el = document.getElementById('wishlistContent');
+
+      if (wl.length === 0) {
+        // No saved items — show an empty state message
+        el.innerHTML =
+          '<div class="empty-wishlist">' +
+            '<div class="big-icon">🤍</div>' +
+            '<h3>Nothing saved yet</h3>' +
+            '<p>Browse products and click the heart button to save items here.</p>' +
+            '<a href="shop.html" class="btn-primary">Browse Products</a>' +
+          '</div>';
+      } else {
+        // Find each product whose id appears in the wishlist and render its card
+        var html = '';
+        for (var i = 0; i < products.length; i++) {
+          if (wl.indexOf(products[i].id) > -1) {
+            html += productCardHTML(products[i]);
+          }
+        }
+        el.innerHTML = '<div class="products-grid">' + html + '</div>';
+      }
+    }
+
+    renderWishlist();
+  </script>
+</body>
+</html>

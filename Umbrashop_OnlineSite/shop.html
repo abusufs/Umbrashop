@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — UmbraShop</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ===== PAGE-SPECIFIC: Shop ===== */
+    .page-hero {
+      padding: 120px 5% 60px;
+      background: linear-gradient(135deg, var(--cream) 0%, #E9F5EC 100%);
+      text-align: center;
+    }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--dark); margin-bottom: 0.5rem; }
+    .page-hero p { color: var(--mid); font-size: 1.05rem; }
+
+    .shop-layout { padding: 50px 5%; background: var(--cream); }
+    .shop-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .shop-toolbar .result-count { font-size: 0.9rem; color: var(--mid); }
+    .sort-select { padding: 8px 14px; border: 1.5px solid rgba(45,106,79,0.2); border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; background: var(--white); outline: none; cursor: pointer; }
+    .sort-select:focus { border-color: var(--green); }
+
+    /* Category pills */
+    .cat-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .cat-pill { background: var(--white); border: 1.5px solid rgba(45,106,79,0.2); padding: 8px 18px; border-radius: 24px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; transition: var(--transition); color: var(--text); }
+    .cat-pill:hover, .cat-pill.active { background: var(--green); color: var(--white); border-color: var(--green); }
+
+    .no-results { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--mid); font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ SHARED NAV ═══ -->
+  <div class="toast" id="toast"></div>
+  <nav>
+    <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="index.html#impact">Our Impact</a></li>
+      <li><a href="wishlist.html">Wishlist <span id="wishlistDot" style="display:none;width:8px;height:8px;background:var(--earth);border-radius:50%"></span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search artisan products..." id="searchInput" oninput="handleSearch(this.value)"/>
+      </div>
+      <button class="btn-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2>Your Cart 🛒</h2><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="empty-icon">🛍️</div><p>Your cart is empty.</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="impact-donation">🌱 5% of your purchase supports artisan training</div>
+      <div class="cart-total"><span>Total</span><span class="total-price" id="cartTotal">R0.00</span></div>
+      <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <!-- ═══ END SHARED NAV ═══ -->
+
+
+  <!-- ════════════════════════════════════════
+       PAGE HERO
+  ════════════════════════════════════════ -->
+  <div class="page-hero">
+    <div class="section-tag">Handmade in South Africa</div>
+    <h1>Shop Artisan Goods</h1>
+    <p>Discover authentic products made by skilled craftspeople across the country</p>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SHOP GRID
+  ════════════════════════════════════════ -->
+  <div class="shop-layout">
+
+    <!-- Category filter pills -->
+    <div class="cat-pills" id="catPills">
+      <button class="cat-pill active" onclick="setCategory('all', this)">🌟 All</button>
+      <button class="cat-pill" onclick="setCategory('textiles', this)">🧵 Textiles</button>
+      <button class="cat-pill" onclick="setCategory('pottery', this)">🏺 Pottery</button>
+      <button class="cat-pill" onclick="setCategory('jewellery', this)">💍 Jewellery</button>
+      <button class="cat-pill" onclick="setCategory('food', this)">🍯 Food</button>
+      <button class="cat-pill" onclick="setCategory('art', this)">🎨 Art</button>
+      <button class="cat-pill" onclick="setCategory('baskets', this)">🧺 Baskets</button>
+    </div>
+
+    <!-- Toolbar: result count + sort -->
+    <div class="shop-toolbar">
+      <span class="result-count" id="resultCount">Showing 8 products</span>
+      <select class="sort-select" id="sortSelect" onchange="applySort(this.value)">
+        <option value="featured">Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="new">New Arrivals</option>
+        <option value="discount">On Sale</option>
+      </select>
+    </div>
+
+    <!-- Products grid -->
+    <div class="products-grid" id="productsGrid"></div>
+
+  </div>
+
+
+  <!-- ═══ SHARED FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+        <p>Empowering South African artisans and township entrepreneurs through direct e-commerce.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html?cat=textiles">Textiles &amp; Fabric</a></li>
+        <li><a href="shop.html?cat=pottery">Pottery &amp; Ceramics</a></li>
+        <li><a href="shop.html?cat=jewellery">Jewellery</a></li>
+        <li><a href="shop.html?cat=food">Food &amp; Spices</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#impact">Our Impact</a></li>
+        <li><a href="#">Become an Artisan</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
+      <span>INF3014F Individual Project</span>
+    </div>
+  </footer>
+  <!-- ═══ END SHARED FOOTER ═══ -->
+
+
+  <script src="data.js"></script>
+  <script>
+    /* ── shop.html page script ── */
+
+    var currentCategory = 'all';
+    var currentSort     = 'featured';
+    var searchTerm      = '';
+
+    // Check if the URL has a ?cat= value, e.g. shop.html?cat=pottery
+    var urlParams = new URLSearchParams(window.location.search);
+    var urlCat    = urlParams.get('cat');
+    if (urlCat) {
+      currentCategory = urlCat;
+      // Highlight the matching category pill button
+      var pills = document.querySelectorAll('.cat-pill');
+      for (var k = 0; k < pills.length; k++) {
+        if (pills[k].textContent.toLowerCase().indexOf(urlCat) > -1) {
+          pills[k].classList.add('active');
+        } else {
+          pills[k].classList.remove('active');
+        }
+      }
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      var allPills = document.querySelectorAll('.cat-pill');
+      for (var i = 0; i < allPills.length; i++) allPills[i].classList.remove('active');
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function applySort(sort) {
+      currentSort = sort;
+      renderGrid();
+    }
+
+    function handleSearch(val) {
+      searchTerm = val.toLowerCase().trim();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      var i;
+      // Start with all products, then filter by category
+      var list = [];
+      for (i = 0; i < products.length; i++) {
+        if (currentCategory === 'all' || products[i].category === currentCategory) {
+          list.push(products[i]);
+        }
+      }
+
+      // Apply search filter
+      if (searchTerm) {
+        var filtered = [];
+        for (i = 0; i < list.length; i++) {
+          var p = list[i];
+          if (p.name.toLowerCase().indexOf(searchTerm) > -1 ||
+              p.artisan.toLowerCase().indexOf(searchTerm) > -1) {
+            filtered.push(p);
+          }
+        }
+        list = filtered;
+      }
+
+      // Apply sort
+      if (currentSort === 'price-low')  list.sort(function(a, b) { return a.price - b.price; });
+      if (currentSort === 'price-high') list.sort(function(a, b) { return b.price - a.price; });
+      if (currentSort === 'discount') {
+        var onSale = [];
+        for (i = 0; i < list.length; i++) { if (list[i].oldPrice) onSale.push(list[i]); }
+        list = onSale;
+      }
+      if (currentSort === 'new') {
+        var newest = [];
+        for (i = 0; i < list.length; i++) {
+          if (list[i].badge === 'New' || list[i].badge === 'Trending') newest.push(list[i]);
+        }
+        list = newest;
+      }
+
+      var grid  = document.getElementById('productsGrid');
+      var count = document.getElementById('resultCount');
+
+      if (list.length === 0) {
+        grid.innerHTML  = '<div class="no-results">No products found 🔍<br>Try a different filter or search term.</div>';
+        count.textContent = 'Showing 0 products';
+      } else {
+        var html = '';
+        for (i = 0; i < list.length; i++) html += productCardHTML(list[i]);
+        grid.innerHTML    = html;
+        count.textContent = 'Showing ' + list.length + ' product' + (list.length !== 1 ? 's' : '');
+      }
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
