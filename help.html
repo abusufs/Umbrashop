@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="UmbraShop is a marketplace concept that connects South African artisans directly with customers, cutting out middlemen."/>
+  <meta name="theme-color" content="#2D6A4F"/>
+  <meta property="og:title" content="UmbraShop — Empowering SA Artisans"/>
+  <meta property="og:description" content="Buy directly from South African artisans. Every purchase supports local communities."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%82%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
+  <title>Help — UmbraShop</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .page{max-width:860px;margin:0 auto;padding:110px 5% 40px}
+    .block{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;margin-bottom:28px;scroll-margin-top:90px}
+    .block h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--dark);margin-bottom:12px}
+    .block p,.block li{color:var(--mid);line-height:1.75;margin-bottom:10px}.block ul{padding-left:20px}
+    .fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.fg label{font-size:.85rem;font-weight:600;color:var(--dark)}
+    .fg input,.fg textarea,.fg select{padding:12px 14px;border:1.5px solid rgba(0,0,0,.15);border-radius:10px;font:inherit;outline:none}
+    .fg input:focus,.fg textarea:focus{border-color:var(--green)}
+    details{border-bottom:1px solid rgba(0,0,0,.08);padding:12px 0}summary{cursor:pointer;font-weight:600;color:var(--dark)}details p{margin:8px 0 0}
+    .track-result{margin-top:16px;padding:16px;background:var(--green-pale);border-radius:12px;display:none}
+    .steps{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.step{flex:1;min-width:110px;text-align:center;padding:10px 6px;border-radius:10px;background:#fff;font-size:.8rem;color:#999}
+    .step.done{background:var(--green);color:#fff;font-weight:600}
+    .note{font-size:.8rem;color:#777}
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <nav>
+    <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#impact">Our Impact</a></li>
+      <li><a href="wishlist.html">Wishlist <span id="wishlistDot" style="display:none;width:8px;height:8px;background:var(--earth);border-radius:50%;display:none"></span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search artisan products..." id="searchInput" oninput="handleSearch(this.value)"/>
+      </div>
+      <button class="btn-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2>Your Cart 🛒</h2><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="empty-icon">🛍️</div><p>Your cart is empty.</p></div></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="impact-donation">🌱 5% of your purchase supports artisan training</div>
+      <div class="cart-total"><span>Total</span><span class="total-price" id="cartTotal">R0.00</span></div>
+      <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <!-- ═══ END SHARED NAV ═══ -->
+
+  <div class="page">
+    <div class="section-header" style="margin-bottom:2rem"><div class="section-tag">Help &amp; Company</div><h1 class="section-title">How can we help?</h1></div>
+
+    <div class="block" id="track"><h2>📦 Track Your Order</h2>
+      <p>Enter the order number from your confirmation page (e.g. UMB-AB12CD34).</p>
+      <div class="fg"><label for="trackInput">Order number</label><input id="trackInput" placeholder="UMB-XXXXXXXX"/></div>
+      <button class="btn-primary" onclick="trackOrder()">Track order</button>
+      <div class="track-result" id="trackResult"></div>
+      <p class="note" style="margin-top:12px">Demo note: orders are stored in this browser only, and delivery progress is simulated from the order date.</p></div>
+
+    <div class="block" id="faq"><h2>❓ FAQ</h2>
+      <details><summary>How does UmbraShop help artisans?</summary><p>Artisans sell directly to customers instead of through middlemen, so they keep a much larger share of each sale. 5% of every order also goes to artisan training.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Orders are dispatched in 1–2 business days. Standard delivery takes 3–5 business days; express is faster.</p></details>
+      <details><summary>Can I use a promo code?</summary><p>Yes. Enter it at checkout. Try <strong>UMBRA10</strong> for 10% off.</p></details>
+      <details><summary>Is this a real shop?</summary><p>No. UmbraShop is a university project that demonstrates a direct-to-customer artisan marketplace. No real payments or orders are processed.</p></details></div>
+
+    <div class="block" id="returns"><h2>↩️ Returns Policy</h2>
+      <ul><li>Returns accepted within 14 days of delivery for unused items in original packaging.</li>
+      <li>Handmade items vary slightly; natural variation is not a defect.</li>
+      <li>Food items can only be returned if damaged or faulty.</li>
+      <li>Refunds are issued to the original payment method within 7 business days of receiving the return.</li></ul></div>
+
+    <div class="block" id="contact"><h2>✉️ Contact Us</h2>
+      <form onsubmit="return sendMail(event,'contact')">
+        <div class="fg"><label>Your name</label><input id="cName" required/></div>
+        <div class="fg"><label>Email</label><input id="cEmail" type="email" required/></div>
+        <div class="fg"><label>Message</label><textarea id="cMsg" rows="4" required></textarea></div>
+        <button class="btn-primary" type="submit">Send message</button></form></div>
+
+    <div class="block" id="artisan"><h2>🧺 Become an Artisan</h2>
+      <p>Sell your craft directly to customers and keep more of what you earn. Tell us about yourself and your products.</p>
+      <form onsubmit="return sendMail(event,'artisan')">
+        <div class="fg"><label>Name</label><input id="aName" required/></div>
+        <div class="fg"><label>Email</label><input id="aEmail" type="email" required/></div>
+        <div class="fg"><label>Craft category</label><select id="aCat"><option>Textiles</option><option>Pottery</option><option>Jewellery</option><option>Food</option><option>Art</option><option>Baskets</option></select></div>
+        <div class="fg"><label>About your work</label><textarea id="aMsg" rows="3" required></textarea></div>
+        <button class="btn-primary" type="submit">Apply</button></form></div>
+
+    <div class="block" id="sustainability"><h2>🌱 Sustainability</h2>
+      <p>Products use natural, recycled or locally sourced materials, and packaging is eco-friendly. Buying locally keeps money in the community and cuts transport emissions.</p></div>
+
+    <div class="block" id="about"><h2>📰 About &amp; Press</h2>
+      <p>Many South African artisans sell through middlemen and lose a large share of their profit because they cannot reach customers. UmbraShop is a front-end e-commerce concept that gives them a direct route to market while promoting South African culture.</p>
+      <p>Built as the INF3014F individual project (University of Cape Town) with HTML, CSS and vanilla JavaScript.</p></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+        <p>Empowering South African artisans and township entrepreneurs through direct e-commerce.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html?cat=textiles">Textiles &amp; Fabric</a></li>
+        <li><a href="shop.html?cat=pottery">Pottery &amp; Ceramics</a></li>
+        <li><a href="shop.html?cat=jewellery">Jewellery</a></li>
+        <li><a href="shop.html?cat=food">Food &amp; Spices</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#impact">Our Impact</a></li>
+        <li><a href="help.html#artisan">Become an Artisan</a></li>
+        <li><a href="help.html#sustainability">Sustainability</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="help.html#track">Track Order</a></li>
+        <li><a href="help.html#returns">Returns Policy</a></li>
+        <li><a href="help.html#contact">Contact Us</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
+      <span>INF3014F Individual Project</span>
+    <span>Demo project: products, artisans and statistics are fictional.</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    var CONTACT_EMAIL = 'your.email@example.com'; // TODO: replace with your real email (or swap for a Formspree endpoint)
+    function sendMail(e, kind) {
+      e.preventDefault();
+      var subject, body;
+      if (kind === 'contact') {
+        subject = 'UmbraShop enquiry from ' + cName.value;
+        body = cMsg.value + '\n\nReply to: ' + cEmail.value;
+      } else {
+        subject = 'Artisan application: ' + aName.value;
+        body = 'Category: ' + aCat.value + '\n\n' + aMsg.value + '\n\nReply to: ' + aEmail.value;
+      }
+      window.location = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showToast('✅ Opening your email app…');
+      return false;
+    }
+    function trackOrder() {
+      var id = document.getElementById('trackInput').value.trim().toUpperCase();
+      var box = document.getElementById('trackResult');
+      var o = findOrder(id);
+      box.style.display = 'block';
+      if (!o) { box.innerHTML = 'No order found for <strong>' + escapeHTML(id || '…') + '</strong> in this browser.'; return; }
+      var days = (Date.now() - new Date(o.date).getTime()) / 86400000;
+      var stage = days >= 5 ? 3 : days >= 2 ? 2 : days >= 1 ? 1 : 0;
+      var names = ['Confirmed', 'Packed', 'Dispatched', 'Delivered'], steps = '';
+      for (var i = 0; i < 4; i++) steps += '<div class="step' + (i <= stage ? ' done' : '') + '">' + names[i] + '</div>';
+      box.innerHTML = '<strong>' + escapeHTML(o.id) + '</strong> · ' + new Date(o.date).toLocaleDateString('en-ZA') +
+        ' · R' + o.total.toFixed(2) + '<div class="steps">' + steps + '</div>' +
+        o.items.map(function(it) { return escapeHTML(it.name) + ' × ' + it.qty; }).join('<br>');
+    }
+    var q = new URLSearchParams(location.search).get('order');
+    if (q) { document.getElementById('trackInput').value = q; trackOrder(); }
+  </script>
+</body>
+</html>

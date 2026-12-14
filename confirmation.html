@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="UmbraShop is a marketplace concept that connects South African artisans directly with customers, cutting out middlemen."/>
+  <meta name="theme-color" content="#2D6A4F"/>
+  <meta property="og:title" content="UmbraShop — Empowering SA Artisans"/>
+  <meta property="og:description" content="Buy directly from South African artisans. Every purchase supports local communities."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%82%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
   <title>Order Confirmed — UmbraShop</title>
   <link rel="stylesheet" href="styles.css"/>
   <style>
@@ -113,12 +119,13 @@
         <li><a href="index.html#impact">Our Impact</a></li>
       </ul></div>
       <div><h4>Support</h4><ul>
-        <li><a href="#">Contact Us</a></li>
+        <li><a href="help.html#contact">Contact Us</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
       <span>INF3014F Individual Project</span>
+    <span>Demo project: products, artisans and statistics are fictional.</span>
     </div>
   </footer>
   <!-- ═══ END SHARED FOOTER ═══ -->
@@ -127,12 +134,23 @@
   <script src="data.js"></script>
   <script>
     /* ── confirmation.html page script ── */
-    // Read the donation and subtotal values passed in the URL from checkout.html
-    var params   = new URLSearchParams(window.location.search);
-    var donation = params.get('donation') || '0.00';
-    var subtotal = params.get('subtotal') || '0.00';
-    document.getElementById('donationDisplay').textContent = 'R' + donation;
-    document.getElementById('subtotalDisplay').textContent = 'R' + subtotal;
+    var params = new URLSearchParams(window.location.search);
+    var order  = findOrder(params.get('order'));
+    if (order) {
+      document.getElementById('donationDisplay').textContent = 'R' + order.donation.toFixed(2);
+      document.getElementById('subtotalDisplay').textContent = 'R' + order.total.toFixed(2);
+      var rows = '<div class="order-detail-row"><span>Order Number</span><span><strong>' + escapeHTML(order.id) + '</strong></span></div>';
+      for (var i = 0; i < order.items.length; i++) {
+        var it = order.items[i];
+        rows += '<div class="order-detail-row"><span>' + escapeHTML(it.name) + ' × ' + it.qty + '</span><span>R' + (it.price * it.qty) + '</span></div>';
+      }
+      rows += '<div class="order-detail-row"><span>Track it</span><span><a href="help.html?order=' + encodeURIComponent(order.id) + '#track" style="color:var(--green)">Check status →</a></span></div>';
+      document.querySelector('.order-details').insertAdjacentHTML('afterbegin', rows);
+    } else {
+      // Old-style link or cleared browser data: fall back to URL values
+      document.getElementById('donationDisplay').textContent = 'R' + (params.get('donation') || '0.00');
+      document.getElementById('subtotalDisplay').textContent = 'R' + (params.get('subtotal') || '0.00');
+    }
   </script>
 </body>
 </html>

@@ -413,3 +413,47 @@ document.addEventListener('DOMContentLoaded', function() {
   updateWishlistDot();
   renderCartSidebar();
 });
+
+
+// ─────────────────────────────────────────────
+//  ORDERS (saved in localStorage so the confirmation and Track Order pages can find them)
+// ─────────────────────────────────────────────
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('umbra_orders')) || []; } catch (e) { return []; }
+}
+function saveOrder(order) {
+  var all = getOrders(); all.push(order);
+  localStorage.setItem('umbra_orders', JSON.stringify(all));
+}
+function findOrder(id) {
+  var all = getOrders();
+  for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
+  return null;
+}
+function newOrderId() {
+  return 'UMB-' + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 90 + 10);
+}
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// ─────────────────────────────────────────────
+//  NAV SEARCH ON PAGES WITHOUT A PRODUCT GRID
+//  index.html and shop.html define their own handleSearch (it overrides this empty one).
+//  On every other page, pressing Enter sends the visitor to shop.html?q=...
+// ─────────────────────────────────────────────
+function handleSearch(val) { /* overridden by pages that have a product grid */ }
+
+document.addEventListener('DOMContentLoaded', function() {
+  var box = document.getElementById('searchInput');
+  var hasGrid = document.getElementById('productsGrid');
+  if (box && !hasGrid) {
+    box.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && box.value.trim()) {
+        window.location = 'shop.html?q=' + encodeURIComponent(box.value.trim());
+      }
+    });
+  }
+});

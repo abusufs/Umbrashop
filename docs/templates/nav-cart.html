@@ -1,0 +1,61 @@
+<!--
+  nav-cart.html — NOT a standalone page.
+  Copy-paste the block below into every page, just inside <body>.
+  The active class on nav links is set per-page (see each page's <script>).
+-->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">Umbra<span>Shop</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html"       id="navHome">Home</a></li>
+    <li><a href="shop.html"        id="navShop">Shop</a></li>
+    <li><a href="index.html#impact" id="navImpact">Our Impact</a></li>
+    <li>
+      <a href="wishlist.html" id="navWishlist">
+        Wishlist
+        <span id="wishlistDot"
+          style="display:none;display:inline-block;width:8px;height:8px;
+                 background:var(--earth);border-radius:50%;margin-left:4px"></span>
+      </a>
+    </li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search artisan products..." id="searchInput"/>
+    </div>
+    <button class="btn-cart" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart 🛒</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛍️</div>
+      <p>Your cart is empty.<br/>Discover amazing artisan products!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="impact-donation">🌱 5% of your purchase supports artisan training programmes</div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="total-price" id="cartTotal">R0.00</span>
+    </div>
+    <button class="btn-checkout" onclick="window.location='checkout.html'">
+      Proceed to Checkout →
+    </button>
+  </div>
+</div>

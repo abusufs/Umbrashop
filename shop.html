@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="UmbraShop is a marketplace concept that connects South African artisans directly with customers, cutting out middlemen."/>
+  <meta name="theme-color" content="#2D6A4F"/>
+  <meta property="og:title" content="UmbraShop — Empowering SA Artisans"/>
+  <meta property="og:description" content="Buy directly from South African artisans. Every purchase supports local communities."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%82%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
   <title>Shop — UmbraShop</title>
   <link rel="stylesheet" href="styles.css"/>
   <style>
@@ -123,18 +129,19 @@
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="index.html#impact">Our Impact</a></li>
-        <li><a href="#">Become an Artisan</a></li>
-        <li><a href="#">Sustainability</a></li>
+        <li><a href="help.html#artisan">Become an Artisan</a></li>
+        <li><a href="help.html#sustainability">Sustainability</a></li>
       </ul></div>
       <div><h4>Support</h4><ul>
-        <li><a href="#">Track Order</a></li>
-        <li><a href="#">Returns Policy</a></li>
-        <li><a href="#">Contact Us</a></li>
+        <li><a href="help.html#track">Track Order</a></li>
+        <li><a href="help.html#returns">Returns Policy</a></li>
+        <li><a href="help.html#contact">Contact Us</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
       <span>INF3014F Individual Project</span>
+    <span>Demo project: products, artisans and statistics are fictional.</span>
     </div>
   </footer>
   <!-- ═══ END SHARED FOOTER ═══ -->
@@ -151,6 +158,8 @@
     // Check if the URL has a ?cat= value, e.g. shop.html?cat=pottery
     var urlParams = new URLSearchParams(window.location.search);
     var urlCat    = urlParams.get('cat');
+    var urlQ      = urlParams.get('q');
+    if (urlQ) { searchTerm = urlQ.toLowerCase().trim(); var si = document.getElementById('searchInput'); if (si) si.value = urlQ; }
     if (urlCat) {
       currentCategory = urlCat;
       // Highlight the matching category pill button
@@ -198,7 +207,9 @@
         for (i = 0; i < list.length; i++) {
           var p = list[i];
           if (p.name.toLowerCase().indexOf(searchTerm) > -1 ||
-              p.artisan.toLowerCase().indexOf(searchTerm) > -1) {
+              p.artisan.toLowerCase().indexOf(searchTerm) > -1 ||
+              p.category.toLowerCase().indexOf(searchTerm) > -1 ||
+              p.location.toLowerCase().indexOf(searchTerm) > -1) {
             filtered.push(p);
           }
         }

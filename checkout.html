@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="UmbraShop is a marketplace concept that connects South African artisans directly with customers, cutting out middlemen."/>
+  <meta name="theme-color" content="#2D6A4F"/>
+  <meta property="og:title" content="UmbraShop — Empowering SA Artisans"/>
+  <meta property="og:description" content="Buy directly from South African artisans. Every purchase supports local communities."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%82%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
   <title>Checkout — UmbraShop</title>
   <link rel="stylesheet" href="styles.css"/>
   <style>
@@ -256,12 +262,13 @@
         <li><a href="index.html#impact">Our Impact</a></li>
       </ul></div>
       <div><h4>Support</h4><ul>
-        <li><a href="#">Contact Us</a></li>
+        <li><a href="help.html#contact">Contact Us</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 UmbraShop. Built for South Africa, by South Africans.</span>
       <span>INF3014F Individual Project</span>
+    <span>Demo project: products, artisans and statistics are fictional.</span>
     </div>
   </footer>
   <!-- ═══ END SHARED FOOTER ═══ -->
@@ -341,21 +348,41 @@
       var cart = getCart();
       if (cart.length === 0) { showToast('⚠️ Cart is empty!'); return; }
 
-      // Check that first name and email have been filled in
-      var firstName = document.getElementById('firstName').value.trim();
-      var email     = document.getElementById('email').value.trim();
-      if (!firstName || !email) { showToast('⚠️ Please fill in your name and email'); return; }
+      // Read and validate every required field
+      var ids = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'province'];
+      var f = {}, bad = [], i;
+      for (i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        f[ids[i]] = el.value.trim();
+        el.style.borderColor = '';
+        if (!f[ids[i]]) bad.push(el);
+      }
+      if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) bad.push(document.getElementById('email'));
+      if (f.phone && !/^[+0-9 ()-]{9,15}$/.test(f.phone)) bad.push(document.getElementById('phone'));
+      if (bad.length) {
+        for (i = 0; i < bad.length; i++) bad[i].style.borderColor = '#E53E3E';
+        bad[0].focus();
+        showToast('⚠️ Please complete the highlighted fields correctly');
+        return;
+      }
 
-      // Calculate totals for the confirmation page
-      var subtotal = 0;
-      for (var i = 0; i < cart.length; i++) subtotal += cart[i].price * cart[i].qty;
-      var donation = (subtotal * 0.05).toFixed(2);
-
-      // Empty the cart — order has been placed
+      // Build the order record
+      var subtotal = 0, items = [];
+      for (i = 0; i < cart.length; i++) {
+        subtotal += cart[i].price * cart[i].qty;
+        items.push({ id: cart[i].id, name: cart[i].name, artisan: cart[i].artisan, price: cart[i].price, qty: cart[i].qty });
+      }
+      var delivery = getDeliveryCost();
+      var discount = promoApplied ? subtotal * 0.1 : 0;
+      var order = {
+        id: newOrderId(), date: new Date().toISOString(), status: 'Confirmed', items: items,
+        subtotal: subtotal, delivery: delivery, discount: discount,
+        total: subtotal + delivery - discount, donation: subtotal * 0.05,
+        customer: { name: f.firstName + ' ' + f.lastName, email: f.email, city: f.city, province: f.province }
+      };
+      saveOrder(order);
       saveCart([]);
-
-      // Send the user to the confirmation page, passing totals in the URL
-      window.location = 'confirmation.html?donation=' + donation + '&subtotal=' + subtotal.toFixed(2);
+      window.location = 'confirmation.html?order=' + order.id;
     }
 
     // On page load: if cart is empty show a message, otherwise draw the summary
