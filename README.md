@@ -4,10 +4,6 @@
 
 🔗 **Live demo:** https://abusufs.github.io/Umbrashop/
 
-<!-- After deploying, add screenshots to /screenshots and uncomment: -->
-<!-- ![Home page](screenshots/home.png) -->
-<!-- ![Shop page](screenshots/shop.png) -->
-<!-- ![Checkout](screenshots/checkout.png) -->
 
 ## The problem
 
@@ -74,12 +70,12 @@ python -m http.server 8000
 
 ## My contribution
 
-<!-- TODO: say exactly what you built (e.g. "Designed and built the full front end: ..."). Recruiters read this part. -->
+-Designed and built full frontend using HTML and JavaScript, showcasing my UI developing skills 
 
 ## Author
 
 **Sufyaan Daniels**: BSc Computer Science & Information Systems, University of Cape Town (graduating March 2027)
-GitHub: [@abusufs](https://github.com/abusufs) · LinkedIn: <!-- your link -->
+GitHub: [@abusufs](https://github.com/abusufs) 
 
 ## License
 
